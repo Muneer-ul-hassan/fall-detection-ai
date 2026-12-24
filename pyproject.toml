@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fall-detection-ai"
+version = "0.1.0"
+description = "CPU fall detection: YOLO pose + torso-angle state machine + alerts + dashboard"
+requires-python = ">=3.10"
+dependencies = ["ultralytics>=8.0", "opencv-python-headless>=4.8", "numpy>=1.24", "Pillow>=10.0"]
+
+[project.scripts]
+fall-detection = "fall_detection.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
