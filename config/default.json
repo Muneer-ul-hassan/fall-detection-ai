@@ -1,0 +1,1 @@
+{"alert_angle_deg":55,"alert_cooldown_seconds":60,"camera_id":"room-1","confidence":0.35,"dashboard_host":"127.0.0.1","dashboard_port":8080,"lying_hold_seconds":1.0,"model_path":"yolov8n-pose.pt","warning_angle_deg":30,"webhook_url":""}
