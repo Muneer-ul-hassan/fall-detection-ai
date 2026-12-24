@@ -1,5 +1,6 @@
 from __future__ import annotations
 import argparse, json, time
+from pathlib import Path
 from .alerts import AlertDispatcher, AlertEvent, ConsoleAlert, TelegramAlert, WebhookAlert
 from .config import load_settings
 from .dashboard import StatusStore, serve
@@ -7,7 +8,12 @@ from .detector import PoseDetector
 from .state import FallStateMachine, Observation, torso_angle
 
 def process(source, settings, max_frames=None):
-    import cv2
+    try:
+        import cv2
+    except ImportError:
+        raise SystemExit("Missing dependencies. Run: pip install -r requirements.txt")
+    if not str(source).isdigit() and not Path(source).exists():
+        raise SystemExit(f"Video not found: {source}\nTry the bundled sample: fall-detection demo")
     cap = cv2.VideoCapture(int(source) if str(source).isdigit() else source)
     if not cap.isOpened():
         raise SystemExit(f"cannot open source: {source}")
@@ -45,10 +51,17 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     run = sub.add_parser("run"); run.add_argument("source", help="video path or camera index")
     run.add_argument("--config"); run.add_argument("--max-frames", type=int)
+    demo = sub.add_parser("demo", help="run bundled assets/sample.mp4")
+    demo.add_argument("--config"); demo.add_argument("--max-frames", type=int)
     dash = sub.add_parser("dashboard"); dash.add_argument("--config")
     args = p.parse_args(argv)
     settings = load_settings(args.config)
-    if args.cmd == "run":
+    if args.cmd == "demo":
+        sample = Path(__file__).resolve().parents[2] / "assets" / "sample.mp4"
+        if not sample.exists():
+            sample = Path.cwd() / "assets" / "sample.mp4"
+        process(str(sample), settings, args.max_frames)
+    elif args.cmd == "run":
         process(args.source, settings, args.max_frames)
     else:
         serve(host=settings.dashboard_host, port=settings.dashboard_port)
