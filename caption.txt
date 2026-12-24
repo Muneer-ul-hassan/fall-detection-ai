@@ -1,0 +1,14 @@
+AI Fall Detection and Alert Explained
+
+This video shows a computer vision system watching a room camera feed in real time. It tracks the person with a YOLO pose model, draws the body skeleton, measures the torso angle between the shoulders and hips, and watches how the body shape changes frame by frame. Standing and walking stays green: NORMAL. As the body starts going down, the status turns yellow: WARNING. Once the person is lying on the floor with a wide bounding box and a torso angle past 55 degrees, held for about a second, it turns red: ALERT.
+
+The pipeline is simple and runs on a normal CPU: camera frame, YOLOv8 pose keypoints, torso angle, box shape, then a small state machine. That one-second hold is what stops false alarms from sitting down, bending to pick something up, or tying shoelaces. No wearable, no button to press, nothing for the person to remember. The camera sees the fall and the system raises the alert on its own.
+
+For a care home, a hospital ward, or an elderly parent living alone, minutes matter after a fall. A system like this can notify staff or family the moment it happens instead of someone finding out hours later. It also works for worker safety in warehouses and factories, where a person down and not moving needs help fast.
+
+Comment CODE and I will share the GitHub repo.
+Need a system like this for your business? DM me.
+
+Follow for daily AI demos.
+
+#ComputerVision #MachineLearning #ArtificialIntelligence #Python #OpenCV #YOLO #TechExplained #AIAutomation #HealthcareTech #PatientSafety #ElderCare #DailyAIDemo
