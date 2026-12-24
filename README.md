@@ -25,17 +25,41 @@ camera / video -> YOLOv8n-pose keypoints -> torso angle + box shape
 - Lying alone is not treated as a fall without the held-posture rule, which
   cuts false alarms from sitting, bending, and lying down on purpose
 
-## Quick start
+## Quick start (clone and run)
+
+Requires Python 3.10-3.12. First install downloads PyTorch/Ultralytics
+(large, one time) and the `yolov8n-pose.pt` weights (about 7 MB, automatic).
 
 ```bash
+git clone https://github.com/Muneer-ul-hassan/fall-detection-ai.git
+cd fall-detection-ai
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-PYTHONPATH=src python3 -m fall_detection.cli run path/to/video.mp4 --config config/default.json
-PYTHONPATH=src python3 -m fall_detection.cli run 0          # webcam
-PYTHONPATH=src python3 -m fall_detection.cli dashboard     # http://127.0.0.1:8080
+pip install -e .
+fall-detection demo
 ```
 
-Model weights (`yolov8n-pose.pt`) download automatically on first run via
-Ultralytics; they are not committed to this repo.
+`demo` runs the bundled sample clip (`assets/sample.mp4`, GMDCSA-24,
+MIT-licensed, see `assets/SAMPLE_SOURCE.md`) and prints one JSON line per
+frame. Expected result: state moves `NORMAL` -> `WARNING` -> `ALERT`, then an
+alert dispatch line. That is the same demo shown in the project video.
+
+Your own video or webcam:
+
+```bash
+fall-detection run path/to/your-video.mp4 --config config/default.json
+fall-detection run 0              # webcam
+fall-detection dashboard          # http://127.0.0.1:8080
+```
+
+No install alternative: `PYTHONPATH=src python3 -m fall_detection.cli demo`
+(Windows PowerShell: `$env:PYTHONPATH="src"; python -m fall_detection.cli demo`).
+
+Troubleshooting: `Video not found` means the path is wrong, run from the repo
+root or use `fall-detection demo`. `Missing dependencies` means the venv is not
+active or `pip install -r requirements.txt` was skipped. CPU only is fine;
+the sample takes well under a minute on a normal laptop.
 
 ## Configuration
 
